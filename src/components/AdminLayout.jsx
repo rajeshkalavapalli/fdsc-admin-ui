@@ -9,6 +9,7 @@ import api from '../configurations/api'
 const links = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/enquiries', label: 'Enquiries', badge: true },
+  { to: '/students', label: 'Students & Fees', short: 'Fees' },
 ]
 
 /* Count of enquiries still marked "New"; refreshed every minute so staff notice new ones. */
@@ -53,12 +54,18 @@ export default function AdminLayout({ children, admin }) {
                   component={NavLink}
                   to={l.to}
                   color="inherit"
-                  sx={{ minHeight: 40, pr: l.badge && newCount ? 3 : 1, opacity: 0.75, '&.active': { opacity: 1, bgcolor: 'rgba(255,255,255,.1)' } }}
+                  sx={{ minHeight: 40, minWidth: 0, px: { xs: 1, sm: 1.5 }, pr: l.badge && newCount ? 3 : undefined, whiteSpace: 'nowrap', opacity: 0.75, '&.active': { opacity: 1, bgcolor: 'rgba(255,255,255,.1)' } }}
                 >
                   {l.badge && newCount ? (
                     <Badge badgeContent={newCount} max={99} color="secondary" sx={{ '& .MuiBadge-badge': { right: -12, top: 2, color: 'primary.main', fontWeight: 700 } }}>
                       {l.label}
                     </Badge>
+                  ) : l.short ? (
+                    // A shorter name on phones so the menu fits on one line.
+                    <>
+                      <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{l.label}</Box>
+                      <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>{l.short}</Box>
+                    </>
                   ) : l.label}
                 </Button>
               ))}

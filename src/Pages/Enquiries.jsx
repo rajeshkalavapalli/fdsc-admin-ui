@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link as RouterLink, useSearchParams } from 'react-router-dom'
 import {
   Alert, Box, Button, Card, Chip, Divider, Drawer, IconButton, InputAdornment, MenuItem, Snackbar, Stack, Tab, Table, TableBody, TableCell,
   TableContainer, TableHead, TablePagination, TableRow, Tabs, TextField, Typography,
@@ -11,6 +11,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined'
+import PersonAddAlt1OutlinedIcon from '@mui/icons-material/PersonAddAlt1Outlined'
 import api, { errorMessage } from '../configurations/api'
 import { COURSE_LABELS, STATUSES, STATUS_COLORS, formatDate } from '../configurations/enquiries'
 import AdminLayout from '../components/AdminLayout'
@@ -114,6 +115,15 @@ function EnquiryDrawer({ enquiry, onClose, onSaved }) {
         </TextField>
         <TextField label="Notes (only admins see these)" value={notes} onChange={(e) => setNotes(e.target.value)} multiline minRows={3} slotProps={{ htmlInput: { maxLength: 1000 } }} />
         <Button variant="contained" size="large" loading={saving} onClick={save}>Save</Button>
+        {/* The student joined: open the "Add student" form with these details filled in. */}
+        <Button
+          variant="outlined"
+          startIcon={<PersonAddAlt1OutlinedIcon />}
+          component={RouterLink}
+          to={`/students?${new URLSearchParams({ add: '1', name: enquiry.Name, phone: enquiry.Phone, c: enquiry.Course, enquiry: String(enquiry.EnquiryId) })}`}
+        >
+          Add as student (set fee)
+        </Button>
         {enquiry.UpdatedOn && (
           <Typography variant="caption" color="text.disabled">
             Last updated {formatDate(enquiry.UpdatedOn)}{enquiry.UpdatedByName ? ` by ${enquiry.UpdatedByName}` : ''}
